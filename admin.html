@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Vortex Config</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #08070e;
+  --panel: #12101c;
+  --panel2: #181426;
+  --purple: #9b5cff;
+  --text: #f5f2ff;
+  --muted: #89849e;
+  --border: rgba(165,111,255,.16);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a66cff, #622bc9);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.brand-name {
+  font-family: Outfit, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.brand-name span {
+  color: var(--purple);
+}
+
+.back-btn {
+  color: #bca2ee;
+  background: #191427;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+/* TITLE */
+
+.page-title {
+  margin-bottom: 25px;
+}
+
+.page-title h1 {
+  font-family: Outfit, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.page-title h1 span {
+  color: var(--purple);
+}
+
+.page-title p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* PANEL */
+
+.panel {
+  background: linear-gradient(145deg, #151221, #100e18);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+  font-family: Outfit, sans-serif;
+  font-size: 18px;
+}
+
+.panel-heading span {
+  color: #a77aff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #d4cde7;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.07);
+  background: #0b0a12;
+  color: white;
+  outline: none;
+  font-size: 12px;
+}
+
+.form-group input:focus {
+  border-color: rgba(158,94,255,.5);
+}
+
+.form-group input::placeholder {
+  color: #625c71;
+}
+
+/* PREVIEW */
+
+.preview {
+  border: 1px dashed rgba(155,92,255,.3);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  display: none;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.preview-info {
+  background: #151120;
+  padding: 12px;
+  color: #a78aff;
+  font-size: 10px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9858f6, #6e35ce);
+  transition: .2s;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+/* LIST */
+
+.config-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.config-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #100e18;
+  border: 1px solid rgba(255,255,255,.05);
+}
+
+.config-item img {
+  width: 100px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.config-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.config-info h3 {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.config-info p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.delete-btn {
+  border: 1px solid rgba(255,75,100,.15);
+  background: rgba(255,60,80,.08);
+  color: #ff7185;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .container {
+    padding: 20px 15px;
+  }
+
+  .page-title h1 {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .config-item img {
+    width: 82px;
+  }
+
+  .config-info h3 {
+    font-size: 11px;
+  }
+
+  .delete-btn {
+    padding: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div class="brand-name">VORTEX <span>CONFIG</span></div>
+    </div>
+
+    <a href="index.html" class="back-btn">← WEBSITE</a>
+  </header>
+
+  <section class="page-title">
+    <h1>ADMIN <span>PANEL.</span></h1>
+    <p>Manage your config collection.</p>
+  </section>
+
+  <!-- ADD CONFIG -->
+  <div class="panel">
+
+    <div class="panel-heading">
+      <h2>Tambah Config</h2>
+      <span>NEW CONFIG</span>
+    </div>
+
+    <form id="configForm">
+
+      <div class="form-group">
+        <label>Thumbnail URL</label>
+        <input
+          type="url"
+          id="thumbnail"
+          placeholder="https://link-gambar-thumbnail.jpg"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Judul Config</label>
+        <input
+          type="text"
+          id="title"
+          placeholder="Contoh: CONFIG DRAG HEADSHOT V5"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Link YouTube</label>
+        <input
+          type="url"
+          id="youtube"
+          placeholder="https://youtube.com/watch?v=..."
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Link Download Safelinku</label>
+        <input
+          type="url"
+          id="download"
+          placeholder="https://safelinku.com/..."
+          required
+        >
+      </div>
+
+      <div class="preview" id="preview">
+        <img id="previewImg" src="" alt="Preview thumbnail">
+        <div class="preview-info">THUMBNAIL PREVIEW</div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        + TAMBAH CONFIG
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- CONFIG LIST -->
+  <div class="panel">
+
+    <div class="panel-heading">
+      <h2>Config Tersimpan</h2>
+      <span id="configCount">0 CONFIG</span>
+    </div>
+
+    <div class="config-list" id="configList">
+
+      <!-- DATA CONFIG AKAN DITAMPILKAN DI SINI -->
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const thumbnailInput = document.getElementById("thumbnail");
+const preview = document.getElementById("preview");
+const previewImg = document.getElementById("previewImg");
+
+thumbnailInput.addEventListener("input", () => {
+  const url = thumbnailInput.value.trim();
+
+  if (url) {
+    preview.style.display = "block";
+    previewImg.src = url;
+  } else {
+    preview.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>
