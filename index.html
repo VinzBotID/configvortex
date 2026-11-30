@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -40,18 +41,12 @@ body::before {
   transform: translateX(-50%);
   width: 700px;
   height: 500px;
-  background: radial-gradient(
-    ellipse,
-    rgba(115, 48, 220, .13),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse, rgba(115, 48, 220, .13), transparent 70%);
   pointer-events: none;
   z-index: -1;
 }
 
-button, input {
-  font: inherit;
-}
+button, input { font: inherit; }
 
 a {
   text-decoration: none;
@@ -59,7 +54,6 @@ a {
 }
 
 /* NAVBAR */
-
 .navbar {
   width: 100%;
   border-bottom: 1px solid rgba(255,255,255,.06);
@@ -105,9 +99,7 @@ a {
   letter-spacing: .4px;
 }
 
-.logo-text span {
-  color: var(--purple);
-}
+.logo-text span { color: var(--purple); }
 
 .nav-right {
   display: flex;
@@ -136,7 +128,6 @@ a {
 }
 
 /* MAIN */
-
 .container {
   max-width: 1100px;
   padding: 0 22px;
@@ -144,10 +135,7 @@ a {
 }
 
 /* HERO */
-
-.hero {
-  padding: 76px 0 46px;
-}
+.hero { padding: 76px 0 46px; }
 
 .hero-tag {
   display: inline-flex;
@@ -214,7 +202,6 @@ a {
 }
 
 /* STATS */
-
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -242,12 +229,9 @@ a {
   font-weight: 800;
 }
 
-.stat-value span {
-  color: var(--purple);
-}
+.stat-value span { color: var(--purple); }
 
 /* SECTION */
-
 .section-header {
   display: flex;
   align-items: center;
@@ -262,9 +246,7 @@ a {
   font-weight: 700;
 }
 
-.section-title span {
-  color: var(--purple);
-}
+.section-title span { color: var(--purple); }
 
 .section-sub {
   font-size: 11px;
@@ -273,7 +255,6 @@ a {
 }
 
 /* SEARCH */
-
 .search-box {
   width: 100%;
   height: 48px;
@@ -307,12 +288,9 @@ a {
   font-size: 13px;
 }
 
-.search-box input::placeholder {
-  color: #6e697f;
-}
+.search-box input::placeholder { color: #6e697f; }
 
 /* CONFIG GRID */
-
 .config-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -348,9 +326,7 @@ a {
   transition: .35s;
 }
 
-.config-card:hover .thumbnail img {
-  transform: scale(1.04);
-}
+.config-card:hover .thumbnail img { transform: scale(1.04); }
 
 .thumb-label {
   position: absolute;
@@ -367,9 +343,7 @@ a {
   letter-spacing: .6px;
 }
 
-.card-content {
-  padding: 16px;
-}
+.card-content { padding: 16px; }
 
 .card-category {
   color: #a77aff;
@@ -412,21 +386,16 @@ a {
   color: #c3a0ff;
 }
 
-.youtube-btn:hover {
-  background: #30213f;
-}
+.youtube-btn:hover { background: #30213f; }
 
 .download-btn {
   background: linear-gradient(135deg, #9255f2, #7138d3);
   color: white;
 }
 
-.download-btn:hover {
-  filter: brightness(1.15);
-}
+.download-btn:hover { filter: brightness(1.15); }
 
 /* EMPTY */
-
 .empty {
   display: none;
   text-align: center;
@@ -447,12 +416,9 @@ a {
   margin-bottom: 7px;
 }
 
-.empty p {
-  font-size: 12px;
-}
+.empty p { font-size: 12px; }
 
 /* FOOTER */
-
 .footer {
   margin-top: 65px;
   border-top: 1px solid rgba(255,255,255,.06);
@@ -469,9 +435,7 @@ a {
   font-weight: 800;
 }
 
-.footer-brand span {
-  color: var(--purple);
-}
+.footer-brand span { color: var(--purple); }
 
 .footer-text {
   color: var(--muted);
@@ -485,15 +449,9 @@ a {
 }
 
 /* RESPONSIVE */
-
 @media (max-width: 850px) {
-  .config-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero {
-    padding-top: 55px;
-  }
+  .config-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding-top: 55px; }
 }
 
 @media (max-width: 520px) {
@@ -508,30 +466,18 @@ a {
     font-size: 17px;
   }
 
-  .logo-text {
-    font-size: 15px;
-  }
+  .logo-text { font-size: 15px; }
 
   .nav-status {
     font-size: 9px;
     padding: 7px 9px;
   }
 
-  .container {
-    padding: 0 16px;
-  }
+  .container { padding: 0 16px; }
 
-  .hero {
-    padding: 50px 0 35px;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero p {
-    font-size: 12px;
-  }
+  .hero { padding: 50px 0 35px; }
+  .hero h1 { font-size: 43px; }
+  .hero p { font-size: 12px; }
 
   .stats {
     gap: 8px;
@@ -543,21 +489,11 @@ a {
     border-radius: 12px;
   }
 
-  .stat-label {
-    font-size: 8px;
-  }
+  .stat-label { font-size: 8px; }
+  .stat-value { font-size: 19px; }
 
-  .stat-value {
-    font-size: 19px;
-  }
-
-  .config-grid {
-    gap: 11px;
-  }
-
-  .card-content {
-    padding: 12px;
-  }
+  .config-grid { gap: 11px; }
+  .card-content { padding: 12px; }
 
   .card-title {
     font-size: 14px;
@@ -569,9 +505,7 @@ a {
     font-size: 9px;
   }
 
-  .section-title {
-    font-size: 20px;
-  }
+  .section-title { font-size: 20px; }
 
   .footer {
     flex-direction: column;
@@ -580,13 +514,8 @@ a {
 }
 
 @media (max-width: 360px) {
-  .config-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card-title {
-    min-height: unset;
-  }
+  .config-grid { grid-template-columns: 1fr; }
+  .card-title { min-height: unset; }
 }
 </style>
 </head>
@@ -614,9 +543,7 @@ a {
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-tag">
-      ✦ CONFIG COLLECTION
-    </div>
+    <div class="hero-tag">✦ CONFIG COLLECTION</div>
 
     <h1>FIND YOUR<br><span>BEST CONFIG.</span></h1>
 
@@ -641,7 +568,7 @@ a {
 
     <div class="stat-card">
       <div class="stat-label">COLLECTION</div>
-      <div class="stat-value"> <span>V</span> 1.0</div>
+      <div class="stat-value"><span>V</span> 1.0</div>
     </div>
 
     <div class="stat-card">
@@ -652,7 +579,6 @@ a {
 
   <!-- CONFIG SECTION -->
   <section id="configs">
-
     <div class="section-header">
       <div>
         <div class="section-title">CONFIG <span>LIST</span></div>
@@ -689,23 +615,8 @@ a {
           <div class="card-title">CONFIG DRAG HEADSHOT V1</div>
 
           <div class="card-buttons">
-            <a
-              href="https://youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn youtube-btn"
-            >
-              ▶ YOUTUBE
-            </a>
-
-            <a
-              href="https://safelink.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn download-btn"
-            >
-              ↓ DOWNLOAD
-            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="card-btn youtube-btn">▶ YOUTUBE</a>
+            <a href="https://safelink.com/" target="_blank" rel="noopener noreferrer" class="card-btn download-btn">↓ DOWNLOAD</a>
           </div>
         </div>
       </div>
@@ -725,23 +636,8 @@ a {
           <div class="card-title">CONFIG SENSITIVITY V2</div>
 
           <div class="card-buttons">
-            <a
-              href="https://youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn youtube-btn"
-            >
-              ▶ YOUTUBE
-            </a>
-
-            <a
-              href="https://safelink.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn download-btn"
-            >
-              ↓ DOWNLOAD
-            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="card-btn youtube-btn">▶ YOUTUBE</a>
+            <a href="https://safelink.com/" target="_blank" rel="noopener noreferrer" class="card-btn download-btn">↓ DOWNLOAD</a>
           </div>
         </div>
       </div>
@@ -761,23 +657,8 @@ a {
           <div class="card-title">CONFIG NO RECOIL V3</div>
 
           <div class="card-buttons">
-            <a
-              href="https://youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn youtube-btn"
-            >
-              ▶ YOUTUBE
-            </a>
-
-            <a
-              href="https://safelink.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-btn download-btn"
-            >
-              ↓ DOWNLOAD
-            </a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="card-btn youtube-btn">▶ YOUTUBE</a>
+            <a href="https://safelink.com/" target="_blank" rel="noopener noreferrer" class="card-btn download-btn">↓ DOWNLOAD</a>
           </div>
         </div>
       </div>
@@ -790,7 +671,6 @@ a {
       <h3>Config Tidak Ditemukan</h3>
       <p>Coba gunakan kata kunci yang lain.</p>
     </div>
-
   </section>
 
   <!-- FOOTER -->
@@ -800,31 +680,148 @@ a {
       <div class="footer-text">Config collection & download center.</div>
     </div>
 
-    <div class="footer-right">
-      © 2026 Vortex Config
-    </div>
+    <div class="footer-right">© 2026 Vortex Config</div>
   </footer>
 
 </main>
 
 <script>
-// SEARCH CONFIG
+const API_URL = "/api/config";
+
 const searchInput = document.getElementById("searchInput");
 const configGrid = document.getElementById("configGrid");
-const configCards = document.querySelectorAll(".config-card");
 const emptyState = document.getElementById("emptyState");
 const totalConfig = document.getElementById("totalConfig");
 
-// TOTAL CONFIG
-totalConfig.innerHTML = configCards.length + '<span>+</span>';
+let allCards = [];
 
-// SEARCH
-searchInput.addEventListener("input", function () {
-  const keyword = this.value.toLowerCase().trim();
+function validUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+// Membuat kartu config dari data API
+function createConfigCard(config, number) {
+  const card = document.createElement("div");
+  card.className = "config-card api-config-card";
+  card.dataset.title = config.title.toLowerCase();
+
+  const thumbnail = document.createElement("div");
+  thumbnail.className = "thumbnail";
+
+  const image = document.createElement("img");
+  image.src = config.thumbnail;
+  image.alt = config.title;
+  image.loading = "lazy";
+
+  const label = document.createElement("div");
+  label.className = "thumb-label";
+  label.textContent = "CONFIG #" + String(number).padStart(3, "0");
+
+  thumbnail.append(image, label);
+
+  const content = document.createElement("div");
+  content.className = "card-content";
+
+  const category = document.createElement("div");
+  category.className = "card-category";
+  category.textContent = "FREE FIRE CONFIG";
+
+  const title = document.createElement("div");
+  title.className = "card-title";
+  title.textContent = config.title;
+
+  const buttons = document.createElement("div");
+  buttons.className = "card-buttons";
+
+  const youtube = document.createElement("a");
+  youtube.className = "card-btn youtube-btn";
+  youtube.textContent = "▶ YOUTUBE";
+  youtube.href = config.youtube;
+  youtube.target = "_blank";
+  youtube.rel = "noopener noreferrer";
+
+  const download = document.createElement("a");
+  download.className = "card-btn download-btn";
+  download.textContent = "↓ DOWNLOAD";
+  download.href = config.download;
+  download.target = "_blank";
+  download.rel = "noopener noreferrer";
+
+  buttons.append(youtube, download);
+  content.append(category, title, buttons);
+  card.append(thumbnail, content);
+
+  return card;
+}
+
+// Mengambil config dari API
+async function loadConfigs() {
+  try {
+    const response = await fetch(API_URL);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Gagal mengambil data config");
+    }
+
+    document.querySelectorAll(".api-config-card").forEach(card => {
+      card.remove();
+    });
+
+    const configs = Array.isArray(data.configs) ? data.configs : [];
+    let number = 4;
+
+    configs.forEach(config => {
+      if (
+        typeof config.title !== "string" ||
+        !config.title.trim() ||
+        !validUrl(config.thumbnail) ||
+        !validUrl(config.youtube) ||
+        !validUrl(config.download)
+      ) {
+        return;
+      }
+
+      const card = createConfigCard(config, number++);
+      configGrid.appendChild(card);
+    });
+
+    updateCards();
+
+  } catch (error) {
+    console.error("Config API:", error);
+    updateCards();
+  }
+}
+
+// Memperbarui jumlah seluruh kartu
+function updateCards() {
+  allCards = Array.from(
+    configGrid.querySelectorAll(".config-card")
+  );
+
+  totalConfig.innerHTML = allCards.length + "<span>+</span>";
+
+  filterConfigs();
+}
+
+// Fitur pencarian
+function filterConfigs() {
+  const keyword = searchInput.value.toLowerCase().trim();
   let found = 0;
 
-  configCards.forEach(card => {
-    const title = card.dataset.title.toLowerCase();
+  allCards.forEach(card => {
+    const title = (
+      card.dataset.title ||
+      card.querySelector(".card-title")?.textContent ||
+      ""
+    ).toLowerCase();
+
     const visible = title.includes(keyword);
 
     card.style.display = visible ? "" : "none";
@@ -833,7 +830,13 @@ searchInput.addEventListener("input", function () {
   });
 
   emptyState.style.display = found === 0 ? "block" : "none";
-});
+}
+
+searchInput.addEventListener("input", filterConfigs);
+
+// Jalankan saat halaman dibuka
+updateCards();
+loadConfigs();
 </script>
 
 </body>
