@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vortex Config</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #08070e;
+  --panel: #12101c;
+  --panel2: #181426;
+  --purple: #9b5cff;
+  --purple2: #7136d9;
+  --text: #f5f2ff;
+  --muted: #89849e;
+  --border: rgba(165, 111, 255, .16);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(
+    ellipse,
+    rgba(115, 48, 220, .13),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+button, input {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: rgba(8,7,14,.88);
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: auto;
+  height: 72px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a66cff, #6228c9);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 0 25px rgba(145,79,255,.2);
+}
+
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.logo-text span {
+  color: var(--purple);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a5a0b6;
+  font-size: 11px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 30px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 9px #8b5cf6;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1100px;
+  padding: 0 22px;
+  margin: auto;
+}
+
+/* HERO */
+
+.hero {
+  padding: 76px 0 46px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(157,92,255,.2);
+  background: rgba(130,70,230,.07);
+  color: #b998ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 7vw, 65px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #c49aff, #8647ff, #b179ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero-btn {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #9254f4, #6b35d0);
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  transition: .2s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(127,68,222,.25);
+}
+
+.hero-info {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 46px;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #141120, #100e19);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 19px;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .8px;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.stat-value span {
+  color: var(--purple);
+}
+
+/* SECTION */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.section-title span {
+  color: var(--purple);
+}
+
+.section-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* SEARCH */
+
+.search-box {
+  width: 100%;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: #11101a;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  gap: 11px;
+  margin-bottom: 25px;
+  transition: .2s;
+}
+
+.search-box:focus-within {
+  border-color: rgba(156,94,255,.5);
+  box-shadow: 0 0 0 3px rgba(139,75,239,.07);
+}
+
+.search-icon {
+  color: #8f65d9;
+  font-size: 17px;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: white;
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: #6e697f;
+}
+
+/* CONFIG GRID */
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.config-card {
+  background: linear-gradient(160deg, #171422, #100f18);
+  border: 1px solid rgba(160,108,255,.14);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.config-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(159,100,255,.42);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1a1529;
+  overflow: hidden;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .35s;
+}
+
+.config-card:hover .thumbnail img {
+  transform: scale(1.04);
+}
+
+.thumb-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(12,10,18,.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 9px;
+  color: #c8a9ff;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card-category {
+  color: #a77aff;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  min-height: 46px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.youtube-btn {
+  background: #21182e;
+  border: 1px solid rgba(160,106,255,.15);
+  color: #c3a0ff;
+}
+
+.youtube-btn:hover {
+  background: #30213f;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #9255f2, #7138d3);
+  color: white;
+}
+
+.download-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* EMPTY */
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 55px 20px;
+  border: 1px dashed rgba(150,100,255,.2);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.empty h3 {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.empty p {
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 65px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 25px 0 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.footer-brand span {
+  color: var(--purple);
+}
+
+.footer-text {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.footer-right {
+  color: #716b82;
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .config-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-inner {
+    height: 64px;
+    padding: 0 17px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+
+  .nav-status {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 50px 0 35px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .stats {
+    gap: 8px;
+    margin-bottom: 38px;
+  }
+
+  .stat-card {
+    padding: 14px 11px;
+    border-radius: 12px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .config-grid {
+    gap: 11px;
+  }
+
+  .card-content {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    min-height: 39px;
+  }
+
+  .card-btn {
+    padding: 10px 5px;
+    font-size: 9px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-title {
+    min-height: unset;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">V</div>
+      <div class="logo-text">VORTEX <span>CONFIG</span></div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        CONFIG CENTER
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">
+      ✦ CONFIG COLLECTION
+    </div>
+
+    <h1>FIND YOUR<br><span>BEST CONFIG.</span></h1>
+
+    <p>
+      Temukan berbagai config yang tersedia.
+      Tonton video tutorialnya dan download config
+      favorit Anda dalam satu tempat.
+    </p>
+
+    <div class="hero-bottom">
+      <a href="#configs" class="hero-btn">EXPLORE CONFIG ↗</a>
+      <div class="hero-info">Simple · Fast · Easy</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">TOTAL CONFIG</div>
+      <div class="stat-value" id="totalConfig">00<span>+</span></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">COLLECTION</div>
+      <div class="stat-value"> <span>V</span> 1.0</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">STATUS</div>
+      <div class="stat-value"><span>ONLINE</span></div>
+    </div>
+  </section>
+
+  <!-- CONFIG SECTION -->
+  <section id="configs">
+
+    <div class="section-header">
+      <div>
+        <div class="section-title">CONFIG <span>LIST</span></div>
+        <div class="section-sub">Semua config yang tersedia</div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <div class="search-icon">⌕</div>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari config yang Anda inginkan..."
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- CONFIG GRID -->
+    <div class="config-grid" id="configGrid">
+
+      <!-- CONTOH CONFIG 1 -->
+      <div class="config-card" data-title="config drag headshot v1">
+        <div class="thumbnail">
+          <img
+            src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
+            alt="Thumbnail Config"
+          >
+          <div class="thumb-label">CONFIG #001</div>
+        </div>
+
+        <div class="card-content">
+          <div class="card-category">FREE FIRE CONFIG</div>
+          <div class="card-title">CONFIG DRAG HEADSHOT V1</div>
+
+          <div class="card-buttons">
+            <a
+              href="https://youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn youtube-btn"
+            >
+              ▶ YOUTUBE
+            </a>
+
+            <a
+              href="https://safelink.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn download-btn"
+            >
+              ↓ DOWNLOAD
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTOH CONFIG 2 -->
+      <div class="config-card" data-title="config sensitivity v2">
+        <div class="thumbnail">
+          <img
+            src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80"
+            alt="Thumbnail Config"
+          >
+          <div class="thumb-label">CONFIG #002</div>
+        </div>
+
+        <div class="card-content">
+          <div class="card-category">FREE FIRE CONFIG</div>
+          <div class="card-title">CONFIG SENSITIVITY V2</div>
+
+          <div class="card-buttons">
+            <a
+              href="https://youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn youtube-btn"
+            >
+              ▶ YOUTUBE
+            </a>
+
+            <a
+              href="https://safelink.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn download-btn"
+            >
+              ↓ DOWNLOAD
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTOH CONFIG 3 -->
+      <div class="config-card" data-title="config no recoil v3">
+        <div class="thumbnail">
+          <img
+            src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80"
+            alt="Thumbnail Config"
+          >
+          <div class="thumb-label">CONFIG #003</div>
+        </div>
+
+        <div class="card-content">
+          <div class="card-category">FREE FIRE CONFIG</div>
+          <div class="card-title">CONFIG NO RECOIL V3</div>
+
+          <div class="card-buttons">
+            <a
+              href="https://youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn youtube-btn"
+            >
+              ▶ YOUTUBE
+            </a>
+
+            <a
+              href="https://safelink.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-btn download-btn"
+            >
+              ↓ DOWNLOAD
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY SEARCH -->
+    <div class="empty" id="emptyState">
+      <div class="empty-icon">⌕</div>
+      <h3>Config Tidak Ditemukan</h3>
+      <p>Coba gunakan kata kunci yang lain.</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-brand">VORTEX <span>CONFIG</span></div>
+      <div class="footer-text">Config collection & download center.</div>
+    </div>
+
+    <div class="footer-right">
+      © 2026 Vortex Config
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// SEARCH CONFIG
+const searchInput = document.getElementById("searchInput");
+const configGrid = document.getElementById("configGrid");
+const configCards = document.querySelectorAll(".config-card");
+const emptyState = document.getElementById("emptyState");
+const totalConfig = document.getElementById("totalConfig");
+
+// TOTAL CONFIG
+totalConfig.innerHTML = configCards.length + '<span>+</span>';
+
+// SEARCH
+searchInput.addEventListener("input", function () {
+  const keyword = this.value.toLowerCase().trim();
+  let found = 0;
+
+  configCards.forEach(card => {
+    const title = card.dataset.title.toLowerCase();
+    const visible = title.includes(keyword);
+
+    card.style.display = visible ? "" : "none";
+
+    if (visible) found++;
+  });
+
+  emptyState.style.display = found === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>
