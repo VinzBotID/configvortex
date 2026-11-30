@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -37,8 +38,6 @@ body {
   margin: auto;
   padding: 25px 18px;
 }
-
-/* HEADER */
 
 .header {
   display: flex;
@@ -84,8 +83,6 @@ body {
   text-decoration: none;
 }
 
-/* TITLE */
-
 .page-title {
   margin-bottom: 25px;
 }
@@ -105,8 +102,6 @@ body {
   font-size: 12px;
   margin-top: 8px;
 }
-
-/* PANEL */
 
 .panel {
   background: linear-gradient(145deg, #151221, #100e18);
@@ -133,8 +128,6 @@ body {
   font-size: 10px;
   letter-spacing: 1px;
 }
-
-/* FORM */
 
 .form-group {
   margin-bottom: 17px;
@@ -167,8 +160,6 @@ body {
   color: #625c71;
 }
 
-/* PREVIEW */
-
 .preview {
   border: 1px dashed rgba(155,92,255,.3);
   border-radius: 12px;
@@ -191,8 +182,6 @@ body {
   font-size: 10px;
 }
 
-/* BUTTON */
-
 .submit-btn {
   width: 100%;
   padding: 14px;
@@ -211,7 +200,18 @@ body {
   transform: translateY(-1px);
 }
 
-/* LIST */
+.cancel-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #c8b4ef;
+  background: #191427;
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+}
 
 .config-list {
   display: flex;
@@ -244,6 +244,7 @@ body {
 .config-info h3 {
   font-size: 12px;
   margin-bottom: 5px;
+  overflow-wrap: anywhere;
 }
 
 .config-info p {
@@ -251,7 +252,14 @@ body {
   font-size: 10px;
 }
 
-.delete-btn {
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delete-btn,
+.edit-btn {
   border: 1px solid rgba(255,75,100,.15);
   background: rgba(255,60,80,.08);
   color: #ff7185;
@@ -261,7 +269,28 @@ body {
   cursor: pointer;
 }
 
-/* MOBILE */
+.edit-btn {
+  color: #b995ff;
+  border-color: var(--border);
+  background: rgba(155,92,255,.08);
+}
+
+.status-message {
+  font-size: 11px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.status-message:empty {
+  display: none;
+}
+
+.empty-message {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 5px;
+}
 
 @media(max-width:600px) {
   .container {
@@ -284,7 +313,8 @@ body {
     font-size: 11px;
   }
 
-  .delete-btn {
+  .delete-btn,
+  .edit-btn {
     padding: 8px;
   }
 }
@@ -309,54 +339,49 @@ body {
     <p>Manage your config collection.</p>
   </section>
 
-  <!-- ADD CONFIG -->
   <div class="panel">
 
     <div class="panel-heading">
       <h2>Tambah Config</h2>
-      <span>NEW CONFIG</span>
+      <span>ADMIN ACCESS</span>
     </div>
+
+    <div class="form-group">
+      <label>Password Admin</label>
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Masukkan password admin"
+        autocomplete="current-password"
+      >
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
 
     <form id="configForm">
 
       <div class="form-group">
         <label>Thumbnail URL</label>
-        <input
-          type="url"
-          id="thumbnail"
-          placeholder="https://link-gambar-thumbnail.jpg"
-          required
-        >
+        <input type="url" id="thumbnail"
+          placeholder="https://link-gambar-thumbnail.jpg" required>
       </div>
 
       <div class="form-group">
         <label>Judul Config</label>
-        <input
-          type="text"
-          id="title"
-          placeholder="Contoh: CONFIG DRAG HEADSHOT V5"
-          required
-        >
+        <input type="text" id="title"
+          placeholder="Contoh: CONFIG DRAG HEADSHOT V5" required>
       </div>
 
       <div class="form-group">
         <label>Link YouTube</label>
-        <input
-          type="url"
-          id="youtube"
-          placeholder="https://youtube.com/watch?v=..."
-          required
-        >
+        <input type="url" id="youtube"
+          placeholder="https://youtube.com/watch?v=..." required>
       </div>
 
       <div class="form-group">
         <label>Link Download Safelinku</label>
-        <input
-          type="url"
-          id="download"
-          placeholder="https://safelinku.com/..."
-          required
-        >
+        <input type="url" id="download"
+          placeholder="https://safelinku.com/..." required>
       </div>
 
       <div class="preview" id="preview">
@@ -364,15 +389,17 @@ body {
         <div class="preview-info">THUMBNAIL PREVIEW</div>
       </div>
 
-      <button type="submit" class="submit-btn">
+      <button type="submit" class="submit-btn" id="submitBtn">
         + TAMBAH CONFIG
       </button>
 
-    </form>
+      <button type="button" class="cancel-btn" id="cancelBtn">
+        BATAL EDIT
+      </button>
 
+    </form>
   </div>
 
-  <!-- CONFIG LIST -->
   <div class="panel">
 
     <div class="panel-heading">
@@ -381,9 +408,7 @@ body {
     </div>
 
     <div class="config-list" id="configList">
-
-      <!-- DATA CONFIG AKAN DITAMPILKAN DI SINI -->
-
+      <p class="empty-message">Memuat config...</p>
     </div>
 
   </div>
@@ -391,20 +416,306 @@ body {
 </div>
 
 <script>
+const API_URL = "/api/config";
+
+const form = document.getElementById("configForm");
 const thumbnailInput = document.getElementById("thumbnail");
+const titleInput = document.getElementById("title");
+const youtubeInput = document.getElementById("youtube");
+const downloadInput = document.getElementById("download");
+const passwordInput = document.getElementById("adminPassword");
+
 const preview = document.getElementById("preview");
 const previewImg = document.getElementById("previewImg");
+
+const configList = document.getElementById("configList");
+const configCount = document.getElementById("configCount");
+const statusMessage = document.getElementById("statusMessage");
+
+const submitBtn = document.getElementById("submitBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+let editingId = null;
+let configs = [];
+
+function showStatus(message, success = false) {
+  statusMessage.textContent = message;
+  statusMessage.style.color = success ? "#8ee6ad" : "#ff8796";
+}
+
+function getAdminPassword() {
+  return passwordInput.value.trim();
+}
+
+function validUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
 
 thumbnailInput.addEventListener("input", () => {
   const url = thumbnailInput.value.trim();
 
-  if (url) {
+  if (validUrl(url)) {
     preview.style.display = "block";
     previewImg.src = url;
   } else {
     preview.style.display = "none";
+    previewImg.removeAttribute("src");
   }
 });
+
+async function loadConfigs() {
+  configList.innerHTML =
+    '<p class="empty-message">Memuat config...</p>';
+
+  try {
+    const response = await fetch(API_URL);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Gagal mengambil config");
+    }
+
+    configs = Array.isArray(data.configs) ? data.configs : [];
+    renderConfigs();
+
+  } catch (error) {
+    configList.innerHTML =
+      '<p class="empty-message">Gagal memuat config. Periksa API.</p>';
+
+    showStatus(error.message);
+  }
+}
+
+function renderConfigs() {
+  configList.innerHTML = "";
+  configCount.textContent = configs.length + " CONFIG";
+
+  if (configs.length === 0) {
+    configList.innerHTML =
+      '<p class="empty-message">Belum ada config tersimpan.</p>';
+    return;
+  }
+
+  configs.forEach(config => {
+    const item = document.createElement("div");
+    item.className = "config-item";
+
+    const img = document.createElement("img");
+    img.src = config.thumbnail;
+    img.alt = config.title;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.style.visibility = "hidden";
+    };
+
+    const info = document.createElement("div");
+    info.className = "config-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = config.title;
+
+    const description = document.createElement("p");
+    description.textContent = "ID: " + config.id;
+
+    info.append(heading, description);
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+
+    const editButton = document.createElement("button");
+    editButton.className = "edit-btn";
+    editButton.textContent = "EDIT";
+    editButton.type = "button";
+    editButton.addEventListener("click", () => editConfig(config.id));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "HAPUS";
+    deleteButton.type = "button";
+    deleteButton.addEventListener("click", () => deleteConfig(config.id));
+
+    actions.append(editButton, deleteButton);
+    item.append(img, info, actions);
+    configList.appendChild(item);
+  });
+}
+
+function resetForm() {
+  form.reset();
+  editingId = null;
+
+  preview.style.display = "none";
+  previewImg.removeAttribute("src");
+
+  submitBtn.textContent = "+ TAMBAH CONFIG";
+  cancelBtn.style.display = "none";
+}
+
+function editConfig(id) {
+  const config = configs.find(item => item.id === id);
+  if (!config) return;
+
+  editingId = id;
+
+  thumbnailInput.value = config.thumbnail;
+  titleInput.value = config.title;
+  youtubeInput.value = config.youtube;
+  downloadInput.value = config.download;
+
+  preview.style.display = "block";
+  previewImg.src = config.thumbnail;
+
+  submitBtn.textContent = "SIMPAN PERUBAHAN";
+  cancelBtn.style.display = "block";
+
+  showStatus("Mode edit aktif. Silakan ubah data config.", true);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+cancelBtn.addEventListener("click", () => {
+  resetForm();
+  showStatus("Edit dibatalkan.", true);
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const password = getAdminPassword();
+
+  if (!password) {
+    showStatus("Masukkan password admin terlebih dahulu.");
+    passwordInput.focus();
+    return;
+  }
+
+  const config = {
+    thumbnail: thumbnailInput.value.trim(),
+    title: titleInput.value.trim(),
+    youtube: youtubeInput.value.trim(),
+    download: downloadInput.value.trim()
+  };
+
+  if (
+    !validUrl(config.thumbnail) ||
+    !validUrl(config.youtube) ||
+    !validUrl(config.download)
+  ) {
+    showStatus("Pastikan semua link menggunakan URL yang valid.");
+    return;
+  }
+
+  const action = editingId ? "edit" : "add";
+
+  if (editingId) {
+    config.id = editingId;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "MENYIMPAN...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": password
+      },
+      body: JSON.stringify({
+        action,
+        config
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        response.status === 401
+          ? "Password admin salah."
+          : data.message || "Gagal menyimpan config."
+      );
+    }
+
+    configs = data.configs;
+    renderConfigs();
+    resetForm();
+
+    showStatus(
+      action === "add"
+        ? "Config berhasil ditambahkan!"
+        : "Config berhasil diperbarui!",
+      true
+    );
+
+  } catch (error) {
+    showStatus(error.message);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = editingId
+      ? "SIMPAN PERUBAHAN"
+      : "+ TAMBAH CONFIG";
+  }
+});
+
+async function deleteConfig(id) {
+  if (!getAdminPassword()) {
+    showStatus("Masukkan password admin terlebih dahulu.");
+    passwordInput.focus();
+    return;
+  }
+
+  if (!confirm("Yakin ingin menghapus config ini?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": getAdminPassword()
+      },
+      body: JSON.stringify({
+        action: "delete",
+        id
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        response.status === 401
+          ? "Password admin salah."
+          : data.message || "Gagal menghapus config."
+      );
+    }
+
+    configs = data.configs;
+    renderConfigs();
+
+    if (editingId === id) {
+      resetForm();
+    }
+
+    showStatus("Config berhasil dihapus!", true);
+
+  } catch (error) {
+    showStatus(error.message);
+  }
+}
+
+loadConfigs();
 </script>
 
 </body>
