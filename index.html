@@ -254,6 +254,101 @@ a {
   margin-top: 5px;
 }
 
+/* CATEGORY */
+.category-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.category-btn {
+  padding: 13px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.07);
+  background: #13111d;
+  color: #9690a9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.category-btn:hover {
+  border-color: rgba(155,92,255,.4);
+  color: #d2baff;
+}
+
+.category-btn.active {
+  background: linear-gradient(135deg, #9255f2, #7138d3);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 5px 20px rgba(120,65,220,.18);
+}
+
+/* TUTORIAL */
+.tutorial-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #171224, #110f19);
+  border: 1px solid rgba(160,108,255,.22);
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 22px;
+}
+
+.tutorial-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.tutorial-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(151,88,255,.13);
+  border: 1px solid rgba(151,88,255,.18);
+  font-size: 18px;
+}
+
+.tutorial-title {
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.tutorial-desc {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.tutorial-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #9255f2, #7138d3);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.tutorial-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
 /* SEARCH */
 .search-box {
   width: 100%;
@@ -511,6 +606,28 @@ a {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .tutorial-box {
+    padding: 12px;
+  }
+
+  .tutorial-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .tutorial-title {
+    font-size: 11px;
+  }
+
+  .tutorial-desc {
+    font-size: 9px;
+  }
+
+  .tutorial-btn {
+    padding: 10px;
+    font-size: 9px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -577,11 +694,45 @@ a {
 
   <!-- CONFIG SECTION -->
   <section id="configs">
+
     <div class="section-header">
       <div>
         <div class="section-title">CONFIG <span>LIST</span></div>
-        <div class="section-sub">Semua config yang tersedia</div>
+        <div class="section-sub" id="categoryDescription">
+          Semua Config Set yang tersedia
+        </div>
       </div>
+    </div>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="category-tabs">
+      <button class="category-btn active" id="setTab" data-category="set">
+        CONFIG SET
+      </button>
+
+      <button class="category-btn" id="weaponTab" data-category="weapon">
+        CONFIG SENJATA
+      </button>
+    </div>
+
+    <!-- TUTORIAL BUTTON -->
+    <div class="tutorial-box">
+      <div class="tutorial-info">
+        <div class="tutorial-icon">▶</div>
+        <div>
+          <div class="tutorial-title">TUTORIAL DOWNLOAD SAFLINK</div>
+          <div class="tutorial-desc">Panduan cara download config</div>
+        </div>
+      </div>
+
+      <a
+        class="tutorial-btn"
+        href="https://vt.tiktok.com/ZSs9LsMCg/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ▶ TUTORIAL DOWNLOAD
+      </a>
     </div>
 
     <!-- SEARCH -->
@@ -596,9 +747,7 @@ a {
     </div>
 
     <!-- CONFIG GRID -->
-    <div class="config-grid" id="configGrid">
-
-    </div>
+    <div class="config-grid" id="configGrid"></div>
 
     <!-- EMPTY SEARCH -->
     <div class="empty" id="emptyState">
@@ -606,6 +755,7 @@ a {
       <h3>Config Tidak Ditemukan</h3>
       <p>Coba gunakan kata kunci yang lain.</p>
     </div>
+
   </section>
 
   <!-- FOOTER -->
@@ -627,9 +777,33 @@ const searchInput = document.getElementById("searchInput");
 const configGrid = document.getElementById("configGrid");
 const emptyState = document.getElementById("emptyState");
 const totalConfig = document.getElementById("totalConfig");
+const categoryDescription = document.getElementById("categoryDescription");
 
-let allCards = [];
+const setTab = document.getElementById("setTab");
+const weaponTab = document.getElementById("weaponTab");
 
+let allConfigs = [];
+let activeCategory = "set";
+
+/* NORMALISASI KATEGORI */
+function getCategory(config) {
+  const raw = String(config.category || config.type || "set")
+    .toLowerCase()
+    .trim();
+
+  if (
+    raw === "weapon" ||
+    raw === "senjata" ||
+    raw === "config senjata" ||
+    raw === "config-senjata"
+  ) {
+    return "weapon";
+  }
+
+  return "set";
+}
+
+/* VALIDASI URL */
 function validUrl(value) {
   try {
     const url = new URL(value);
@@ -639,10 +813,10 @@ function validUrl(value) {
   }
 }
 
-// Membuat kartu config dari data API
+/* MEMBUAT CARD */
 function createConfigCard(config, number) {
   const card = document.createElement("div");
-  card.className = "config-card api-config-card";
+  card.className = "config-card";
   card.dataset.title = config.title.toLowerCase();
 
   const thumbnail = document.createElement("div");
@@ -652,6 +826,10 @@ function createConfigCard(config, number) {
   image.src = config.thumbnail;
   image.alt = config.title;
   image.loading = "lazy";
+
+  image.onerror = () => {
+    image.style.opacity = "0";
+  };
 
   const label = document.createElement("div");
   label.className = "thumb-label";
@@ -664,7 +842,9 @@ function createConfigCard(config, number) {
 
   const category = document.createElement("div");
   category.className = "card-category";
-  category.textContent = "FREE FIRE CONFIG";
+  category.textContent = getCategory(config) === "weapon"
+    ? "CONFIG SENJATA"
+    : "CONFIG SET";
 
   const title = document.createElement("div");
   title.className = "card-title";
@@ -694,63 +874,54 @@ function createConfigCard(config, number) {
   return card;
 }
 
-// Mengambil config dari API
-async function loadConfigs() {
-  try {
-    const response = await fetch(API_URL);
-    const data = await response.json();
+/* GANTI KATEGORI */
+function switchCategory(category) {
+  activeCategory = category;
 
-    if (!response.ok || !data.success) {
-      throw new Error("Gagal mengambil data config");
-    }
+  setTab.classList.toggle("active", category === "set");
+  weaponTab.classList.toggle("active", category === "weapon");
 
-    document.querySelectorAll(".api-config-card").forEach(card => {
-      card.remove();
-    });
-
-    const configs = Array.isArray(data.configs) ? data.configs : [];
-    let number = 4;
-
-    configs.forEach(config => {
-      if (
-        typeof config.title !== "string" ||
-        !config.title.trim() ||
-        !validUrl(config.thumbnail) ||
-        !validUrl(config.youtube) ||
-        !validUrl(config.download)
-      ) {
-        return;
-      }
-
-      const card = createConfigCard(config, number++);
-      configGrid.appendChild(card);
-    });
-
-    updateCards();
-
-  } catch (error) {
-    console.error("Config API:", error);
-    updateCards();
+  if (category === "set") {
+    categoryDescription.textContent = "Semua Config Set yang tersedia";
+    searchInput.placeholder = "Cari Config Set...";
+  } else {
+    categoryDescription.textContent = "Semua Config Senjata yang tersedia";
+    searchInput.placeholder = "Cari Config Senjata...";
   }
+
+  searchInput.value = "";
+  renderConfigs();
 }
 
-// Memperbarui jumlah seluruh kartu
-function updateCards() {
-  allCards = Array.from(
-    configGrid.querySelectorAll(".config-card")
-  );
+setTab.addEventListener("click", () => switchCategory("set"));
+weaponTab.addEventListener("click", () => switchCategory("weapon"));
 
-  totalConfig.innerHTML = allCards.length + "<span>+</span>";
+/* RENDER CONFIG SESUAI KATEGORI */
+function renderConfigs() {
+  configGrid.innerHTML = "";
+
+  const filteredCategory = allConfigs.filter(config => {
+    return getCategory(config) === activeCategory;
+  });
+
+  filteredCategory.forEach((config, index) => {
+    const card = createConfigCard(config, index + 1);
+    configGrid.appendChild(card);
+  });
+
+  totalConfig.innerHTML = filteredCategory.length + "<span>+</span>";
 
   filterConfigs();
 }
 
-// Fitur pencarian
+/* SEARCH */
 function filterConfigs() {
   const keyword = searchInput.value.toLowerCase().trim();
+  const cards = Array.from(configGrid.querySelectorAll(".config-card"));
+
   let found = 0;
 
-  allCards.forEach(card => {
+  cards.forEach(card => {
     const title = (
       card.dataset.title ||
       card.querySelector(".card-title")?.textContent ||
@@ -769,8 +940,39 @@ function filterConfigs() {
 
 searchInput.addEventListener("input", filterConfigs);
 
-// Jalankan saat halaman dibuka
-updateCards();
+/* LOAD DATA API */
+async function loadConfigs() {
+  try {
+    const response = await fetch(API_URL);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Gagal mengambil data config");
+    }
+
+    const configs = Array.isArray(data.configs) ? data.configs : [];
+
+    allConfigs = configs.filter(config => {
+      return (
+        typeof config.title === "string" &&
+        config.title.trim() &&
+        validUrl(config.thumbnail) &&
+        validUrl(config.youtube) &&
+        validUrl(config.download)
+      );
+    });
+
+    renderConfigs();
+
+  } catch (error) {
+    console.error("Config API:", error);
+    allConfigs = [];
+    renderConfigs();
+  }
+}
+
+/* MULAI */
+switchCategory("set");
 loadConfigs();
 </script>
 
