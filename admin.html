@@ -141,7 +141,8 @@ body {
   color: #d4cde7;
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
   width: 100%;
   padding: 13px 14px;
   border-radius: 10px;
@@ -150,9 +151,21 @@ body {
   color: white;
   outline: none;
   font-size: 12px;
+  font-family: Inter, sans-serif;
 }
 
-.form-group input:focus {
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+}
+
+.form-group select option {
+  background: #12101c;
+  color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
   border-color: rgba(158,94,255,.5);
 }
 
@@ -200,6 +213,12 @@ body {
   transform: translateY(-1px);
 }
 
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .cancel-btn {
   width: 100%;
   padding: 12px;
@@ -243,13 +262,32 @@ body {
 
 .config-info h3 {
   font-size: 12px;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   overflow-wrap: anywhere;
 }
 
 .config-info p {
   color: var(--muted);
   font-size: 10px;
+}
+
+.category-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  background: rgba(155,92,255,.12);
+  border: 1px solid rgba(155,92,255,.2);
+  color: #b994ff;
+}
+
+.category-badge.weapon {
+  background: rgba(255,94,128,.1);
+  border-color: rgba(255,94,128,.2);
+  color: #ff829b;
 }
 
 .item-actions {
@@ -360,6 +398,15 @@ body {
 
     <form id="configForm">
 
+      <!-- KATEGORI CONFIG -->
+      <div class="form-group">
+        <label>Kategori Config</label>
+        <select id="category" required>
+          <option value="set">CONFIG SET</option>
+          <option value="weapon">CONFIG SENJATA</option>
+        </select>
+      </div>
+
       <div class="form-group">
         <label>Thumbnail URL</label>
         <input type="url" id="thumbnail"
@@ -419,6 +466,7 @@ body {
 const API_URL = "/api/config";
 
 const form = document.getElementById("configForm");
+const categoryInput = document.getElementById("category");
 const thumbnailInput = document.getElementById("thumbnail");
 const titleInput = document.getElementById("title");
 const youtubeInput = document.getElementById("youtube");
@@ -454,6 +502,25 @@ function validUrl(value) {
   } catch {
     return false;
   }
+}
+
+function getCategory(config) {
+  const value = String(config.category || config.type || "set").toLowerCase();
+
+  if (
+    value === "weapon" ||
+    value === "senjata" ||
+    value === "config senjata" ||
+    value === "config-senjata"
+  ) {
+    return "weapon";
+  }
+
+  return "set";
+}
+
+function getCategoryLabel(category) {
+  return category === "weapon" ? "CONFIG SENJATA" : "CONFIG SET";
 }
 
 thumbnailInput.addEventListener("input", () => {
@@ -517,13 +584,21 @@ function renderConfigs() {
     const info = document.createElement("div");
     info.className = "config-info";
 
+    const badge = document.createElement("span");
+    const category = getCategory(config);
+
+    badge.className = "category-badge" +
+      (category === "weapon" ? " weapon" : "");
+
+    badge.textContent = getCategoryLabel(category);
+
     const heading = document.createElement("h3");
     heading.textContent = config.title;
 
     const description = document.createElement("p");
     description.textContent = "ID: " + config.id;
 
-    info.append(heading, description);
+    info.append(badge, heading, description);
 
     const actions = document.createElement("div");
     actions.className = "item-actions";
@@ -548,6 +623,7 @@ function renderConfigs() {
 
 function resetForm() {
   form.reset();
+  categoryInput.value = "set";
   editingId = null;
 
   preview.style.display = "none";
@@ -563,6 +639,7 @@ function editConfig(id) {
 
   editingId = id;
 
+  categoryInput.value = getCategory(config);
   thumbnailInput.value = config.thumbnail;
   titleInput.value = config.title;
   youtubeInput.value = config.youtube;
@@ -598,7 +675,10 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  const action = editingId ? "edit" : "add";
+
   const config = {
+    category: categoryInput.value,
     thumbnail: thumbnailInput.value.trim(),
     title: titleInput.value.trim(),
     youtube: youtubeInput.value.trim(),
@@ -613,8 +693,6 @@ form.addEventListener("submit", async (event) => {
     showStatus("Pastikan semua link menggunakan URL yang valid.");
     return;
   }
-
-  const action = editingId ? "edit" : "add";
 
   if (editingId) {
     config.id = editingId;
@@ -664,6 +742,10 @@ form.addEventListener("submit", async (event) => {
     submitBtn.textContent = editingId
       ? "SIMPAN PERUBAHAN"
       : "+ TAMBAH CONFIG";
+
+    if (!editingId) {
+      submitBtn.textContent = "+ TAMBAH CONFIG";
+    }
   }
 });
 
