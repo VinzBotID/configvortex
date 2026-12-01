@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL;
   const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -36,7 +37,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    // GET: PUBLIC - AMBIL DATA CONFIG
+    // GET CONFIG
     if (req.method === "GET") {
       const configs = await getConfigs();
 
@@ -46,9 +47,10 @@ export default async function handler(req, res) {
       });
     }
 
-    // METHOD POST UNTUK ADMIN
+    // CEK METHOD
     if (req.method !== "POST") {
       res.setHeader("Allow", "GET, POST");
+
       return res.status(405).json({
         success: false,
         message: "Method not allowed"
@@ -77,8 +79,12 @@ export default async function handler(req, res) {
         });
       }
 
+      const category =
+        config.category === "weapon" ? "weapon" : "set";
+
       const item = {
         id: crypto.randomUUID(),
+        category,
         thumbnail: config.thumbnail,
         title: config.title,
         youtube: config.youtube,
@@ -103,6 +109,8 @@ export default async function handler(req, res) {
 
       configs[index] = {
         ...configs[index],
+        category:
+          config.category === "weapon" ? "weapon" : "set",
         thumbnail: config.thumbnail,
         title: config.title,
         youtube: config.youtube,
@@ -114,7 +122,9 @@ export default async function handler(req, res) {
     else if (action === "delete") {
       const id = req.body.id;
 
-      const exists = configs.some(item => item.id === id);
+      const exists = configs.some(
+        item => item.id === id
+      );
 
       if (!exists) {
         return res.status(404).json({
@@ -123,7 +133,9 @@ export default async function handler(req, res) {
         });
       }
 
-      configs = configs.filter(item => item.id !== id);
+      configs = configs.filter(
+        item => item.id !== id
+      );
     }
 
     else {
