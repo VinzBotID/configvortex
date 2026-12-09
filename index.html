@@ -803,8 +803,6 @@ a {
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-tag">✦ CONFIG COLLECTION YOUTUBE</div>
-
     <h1 id="heroTitle" aria-label="FIND YOUR BEST CONFIG.">
       <span class="w"><span>FIND</span></span>
       <span class="w"><span>YOUR</span></span><br>
@@ -815,11 +813,6 @@ a {
     <p>
       Situs Downloader Config Yang Sudah Di Upload Di YouTube Vortex.
     </p>
-
-    <div class="hero-bottom">
-      <a href="#configs" class="hero-btn" id="exploreBtn">EXPLORE CONFIG ↗</a>
-      <div class="hero-info">Choose-Tap-Download</div>
-    </div>
   </section>
 
   <!-- STATS -->
@@ -842,18 +835,6 @@ a {
 
   <!-- CONFIG SECTION -->
   <section id="configs">
-
-    <div class="section-header">
-      <div>
-        <div class="section-title" aria-label="CONFIG LIST">
-          <span class="w"><span>CONFIG</span></span>
-          <span class="w"><span class="pur">LIST</span></span>
-        </div>
-        <div class="section-sub" id="categoryDescription">
-          Semua Config Set yang tersedia
-        </div>
-      </div>
-    </div>
 
     <!-- CATEGORY BUTTONS -->
     <div class="category-tabs">
@@ -1083,14 +1064,6 @@ if (canAnimate) {
   }
 }
 
-/* tombol Explore: scroll halus ke daftar config */
-document.getElementById("exploreBtn").addEventListener("click", e => {
-  e.preventDefault();
-  const target = document.getElementById("configs");
-  if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.4 });
-  else target.scrollIntoView({ behavior: "smooth" });
-});
-
 function initReveals() {
   if (!canAnimate) return;
 
@@ -1099,26 +1072,14 @@ function initReveals() {
   /* hero: tampil berurutan, judul muncul per kata */
   gsap.timeline({ defaults: { ease } })
     .from(".navbar", { yPercent: -100, opacity: 0, duration: .7 })
-    .from(".hero-tag", { y: 20, opacity: 0, duration: .6 }, "-=.35")
     .from("#heroTitle .w > span", { yPercent: 115, rotate: 5, duration: .9, stagger: .1 }, "-=.3")
-    .from(".hero p", { y: 20, opacity: 0, duration: .7 }, "-=.45")
-    .from(".hero-bottom", { y: 20, opacity: 0, duration: .6 }, "-=.45");
+    .from(".hero p", { y: 20, opacity: 0, duration: .7 }, "-=.45");
 
   /* statistik: masuk satu per satu saat di-scroll */
   gsap.from(".stat-card", {
     y: 40, opacity: 0, duration: .7, ease, stagger: .13,
     clearProps: "transform,opacity",
     scrollTrigger: { trigger: ".stats", start: "top 92%", once: true }
-  });
-
-  /* judul section: per kata */
-  gsap.from(".section-title .w > span", {
-    yPercent: 115, duration: .8, ease, stagger: .1,
-    scrollTrigger: { trigger: ".section-header", start: "top 88%", once: true }
-  });
-  gsap.from(".section-sub", {
-    y: 14, opacity: 0, duration: .6, ease, delay: .2,
-    scrollTrigger: { trigger: ".section-header", start: "top 88%", once: true }
   });
 
   /* tab, tutorial, search: masing-masing masuk bergantian */
@@ -1175,7 +1136,6 @@ const searchInput = document.getElementById("searchInput");
 const configGrid = document.getElementById("configGrid");
 const emptyState = document.getElementById("emptyState");
 const totalConfig = document.getElementById("totalConfig");
-const categoryDescription = document.getElementById("categoryDescription");
 
 const setTab = document.getElementById("setTab");
 const weaponTab = document.getElementById("weaponTab");
@@ -1314,10 +1274,8 @@ function switchCategory(category) {
   weaponTab.classList.toggle("active", category === "weapon");
 
   if (category === "set") {
-    categoryDescription.textContent = "Semua Config Set yang tersedia";
     searchInput.placeholder = "Cari Config Set...";
   } else {
-    categoryDescription.textContent = "Semua Config Senjata yang tersedia";
     searchInput.placeholder = "Cari Config Senjata...";
   }
 
